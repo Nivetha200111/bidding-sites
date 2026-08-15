@@ -1,0 +1,23 @@
+{
+  "name": "bid-boards",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Four independent mock bid-board sites, one per deployment, selected by the BOARD environment variable",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "^16.3.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/react": "19.1.0",
+    "@types/react-dom": "19.1.0",
+    "typescript": "5.7.2"
+  }
+}
