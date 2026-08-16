@@ -50,6 +50,13 @@ export interface Opportunity {
 /** An opportunity with its absolute source URL resolved. What consumers see. */
 export type OpportunityRecord = Opportunity & { source_url: string };
 
+/**
+ * A record as authored in the per-board seed files. `source`, `source_key` and
+ * `source_path` are derived from which file the record lives in, so they are
+ * not written out by hand.
+ */
+export type Seed = Omit<Opportunity, 'source' | 'source_key' | 'source_path'>;
+
 export interface SourceMeta {
   key: SourceKey;
   /** Value written to the `source` field of every record on this board. */

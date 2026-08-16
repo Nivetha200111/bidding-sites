@@ -11,8 +11,8 @@ predictable URLs to retrieve construction opportunities from.
 | PublicBid Network | State / county / municipal RFPs | `bidnet` | https://publicbid-network.vercel.app |
 | BuildLead Project Intelligence | Commercial / private leads | `constructconnect` | https://buildlead-project-intelligence.vercel.app |
 
-Five opportunities per board, twenty in total. The sites do not link to each
-other and there is no combined index — each one behaves like an unrelated
+At least 30 opportunities per board, 128 in total. The sites do not link to
+each other and there is no combined index — each one behaves like an unrelated
 third-party board.
 
 ## Routes (identical on every site)
@@ -57,7 +57,7 @@ Flat — values are strings or numbers only, nothing nested below
   "source": "State DOT Letting",
   "source_key": "state-dot",
   "retrieved_at": "2026-08-16T09:12:44.518Z",
-  "count": 5,
+  "count": 33,
   "opportunities": [ { "opportunity_id": "AZDOT-2026-184", "...": "..." } ]
 }
 ```
@@ -82,12 +82,14 @@ data is sample data and must not be used to submit a bid.
 
 The mix is deliberate. Scored against a heavy-civil contractor profile
 (highway, paving, aggregate, earthwork, blasting across the western and plains
-states) the twenty records spread roughly 9 strong / 8 partial / 3 poor fits.
-The weak ones miss on trade (chiller replacement, fleet telematics software,
-interior fit-out), on geography (MI, IL), on value (a $48.4M bridge above the
-band), or on deadline (`WARD-CO-2026-08` closed on 2026-08-05 and is
-deliberately left expired). Without that spread a downstream scoring step has
-nothing to discriminate between and every record comes back a top match.
+states) the 128 records spread roughly 66 strong / 34 partial / 28 poor fits,
+with all three bands present on every board and 11-20 states represented per
+board. The weak ones miss on trade (HVAC, roofing, curtain wall, fleet
+telematics, janitorial, radio systems), on geography (MI, IL, FL, GA, NC, OH,
+NY, PA, MA, VA, TN, WA), on value (a $48.4M bridge above the band), or on
+deadline — five records across the four boards are deliberately left expired.
+Without that spread a downstream scoring step has nothing to discriminate
+between and every record comes back a top match.
 
 Note if you score on a 40/20/20/10/10 capability/location/type/value/deadline
 model: deadline is worth at most 10 points, so an expired deadline cannot on
@@ -96,6 +98,11 @@ Gate expired deadlines explicitly rather than relying on the weight. And
 `required_capabilities` lists each job's *full* trade breakdown including work
 a given contractor would not self-perform, so score on overlap ratio rather
 than on any single match.
+
+Record data lives in `lib/data/{board}.ts`, one file per board. `lib/opportunities.ts`
+asserts at least 30 records per board and unique `opportunity_id` values within
+a board, so the build fails rather than silently shipping a short or colliding
+set.
 
 ## Which board a deployment serves
 
