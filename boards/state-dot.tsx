@@ -75,7 +75,8 @@ export default function StateDotBoard({ mode, opportunities, baseUrl }: BoardVie
 
                 <div className="opp-foot">
                   <span>
-                    PROGRAMMED AMOUNT {money(o.estimated_value)} &middot; DBE GOAL 4.94%
+                    PROGRAMMED AMOUNT {money(o.estimated_value)} &middot; SET-ASIDE{' '}
+                    {o.set_aside_type.toUpperCase()}
                   </span>
                   <span>
                     {isClosed(o.deadline)

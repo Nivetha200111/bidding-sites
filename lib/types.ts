@@ -45,6 +45,24 @@ export interface Opportunity {
   /** NAICS code for the work. */
   naics: string;
   contact_email: string;
+
+  // --- Contract terms -------------------------------------------------------
+  /** Expected start date, ISO yyyy-mm-dd. Falls after `deadline`. */
+  project_start_date: string;
+  /** Expected completion date, ISO yyyy-mm-dd. */
+  project_end_date: string;
+  /** Expected duration in months. Half-month precision. */
+  duration_months: number;
+  /** Required bonding amount in whole US dollars. 0 means none required. */
+  required_bond_amount: number;
+  /** Whether prequalification with the issuing agency is mandatory. */
+  prequalification_required: boolean;
+  /** Set-aside requirement, or "None". */
+  set_aside_type: string;
+  /** Required specialty licences, semicolon-delimited. */
+  required_licenses: string;
+  /** Share of the work expected to be subcontracted, as a percentage. */
+  estimated_subcontract_percent: number;
 }
 
 /** An opportunity with its absolute source URL resolved. What consumers see. */

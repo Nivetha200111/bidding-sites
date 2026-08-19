@@ -43,7 +43,30 @@ the anchor rather than on it: `data-field="..." href="..."` breaks the match.)
 Fields on every record: `source`, `source_key`, `opportunity_id`,
 `project_name`, `agency`, `state`, `city`, `project_type`, `estimated_value`,
 `deadline`, `posted_date`, `scope`, `required_capabilities`, `native_id`,
-`naics`, `contact_email`, `source_path`, `source_url`.
+`naics`, `contact_email`, `source_path`, `source_url`, plus the contract terms
+below.
+
+### Contract terms
+
+| Field | JSON type | Notes |
+|---|---|---|
+| `project_start_date` | string `yyyy-mm-dd` | Expected start. Always 30-75 days after `deadline`. |
+| `project_end_date` | string `yyyy-mm-dd` | Expected completion. Always after `project_start_date`. |
+| `duration_months` | number | 2 to 60, half-month precision. Term contracts run 36 or 60. |
+| `required_bond_amount` | number | Whole USD. 100% of value on public work; `0` on 15 private records where no bond is required. |
+| `prequalification_required` | boolean | True on all state DOT work, and above a value threshold elsewhere. True on 89 of 128. |
+| `set_aside_type` | string | 15 distinct values. Federal set-asides, DBE goals, local preference, or `None`. |
+| `required_licenses` | string | Semicolon-delimited. State contractor licence class, plus endorsements for blasting, asbestos and electrical work. |
+| `estimated_subcontract_percent` | number | 5 to 70, one decimal. Derived from the specialty trades in `required_capabilities`. |
+
+These are derived from each record's own data rather than assigned at random,
+so they hang together: duration scales with value and work type, the schedule
+follows the bid deadline, licences match `state`, set-asides agree with any
+set-aside already named in `scope`, and the subcontract share tracks how much
+of the trade list is specialty work. `prequalification_required` is a real
+JSON boolean and `duration_months`, `required_bond_amount` and
+`estimated_subcontract_percent` are real numbers, so they map straight onto
+True/False, Decimal and Currency fields without parsing.
 
 Deduplicate on `source_key` + `opportunity_id`.
 
